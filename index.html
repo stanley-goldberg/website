@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stanley Goldberg Marketing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #024a29;
+      --gold: #e1c859;
+      --white: #ffffff;
+      --off-white: #f8f6f0;
+      --light-gold: #f0e49a;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--white);
+      color: var(--green);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── HEADER EMAIL BAR ── */
+    .email-bar {
+      width: 100%;
+      background-color: var(--green);
+      text-align: center;
+      padding: 10px 20px;
+    }
+
+    .email-bar a {
+      color: var(--gold);
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+
+    .email-bar a:hover {
+      opacity: 0.75;
+    }
+
+    /* ── MAIN WRAPPER ── */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px 40px;
+      width: 100%;
+    }
+
+    /* ── MONOGRAM / LOGO ── */
+    .monogram {
+      width: 90px;
+      height: 90px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 36px;
+      position: relative;
+      animation: fadeDown 0.9s ease both;
+    }
+
+    .monogram::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1px solid rgba(225, 200, 89, 0.3);
+    }
+
+    .monogram span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── NAME ── */
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+      text-align: center;
+      line-height: 1.1;
+      animation: fadeDown 0.9s ease 0.1s both;
+      margin-bottom: 10px;
+    }
+
+    h1 span {
+      display: block;
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 6px;
+    }
+
+    /* ── GOLD RULE ── */
+    .rule {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 28px auto;
+      animation: fadeUp 0.9s ease 0.3s both;
+    }
+
+    /* ── NAV TABS ── */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 0;
+      animation: fadeUp 0.9s ease 0.4s both;
+      margin-bottom: 56px;
+    }
+
+    nav a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--green);
+      text-decoration: none;
+      padding: 8px 18px;
+      position: relative;
+      transition: color 0.25s;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      left: 18px;
+      right: 18px;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    nav .sep {
+      color: rgba(2, 74, 41, 0.25);
+      font-size: 0.7rem;
+      padding: 8px 0;
+      align-self: center;
+    }
+
+    /* ── CONTENT SECTIONS ── */
+    .section {
+      display: none;
+      width: 100%;
+      max-width: 680px;
+      animation: fadeUp 0.5s ease both;
+      margin-bottom: 40px;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--gold);
+    }
+
+    .section p, .section li {
+      font-size: 0.875rem;
+      line-height: 1.85;
+      color: #2a2a2a;
+      margin-bottom: 14px;
+    }
+
+    .section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .section ul li::before {
+      content: '—';
+      color: var(--gold);
+      margin-right: 10px;
+    }
+
+    /* Testimonial cards */
+    .testimonial {
+      border-left: 2px solid var(--gold);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      background: var(--off-white);
+    }
+
+    .testimonial blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--green);
+      line-height: 1.7;
+      margin-bottom: 8px;
+    }
+
+    .testimonial cite {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* Book items */
+    .book-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(2,74,41,0.1);
+    }
+
+    .book-item:last-child { border-bottom: none; }
+
+    .book-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--gold);
+      min-width: 32px;
+      line-height: 1;
+    }
+
+    .book-info strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--green);
+      margin-bottom: 4px;
+    }
+
+    .book-info em {
+      font-size: 0.78rem;
+      font-style: italic;
+      color: #666;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      border-top: 1px solid rgba(2,74,41,0.1);
+      animation: fadeUp 0.9s ease 0.6s both;
+    }
+
+    footer p {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(2,74,41,0.4);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 520px) {
+      nav a { padding: 8px 12px; }
+      nav .sep { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main">
+
+    <!-- Monogram -->
+    <div class="monogram">
+      <span>SG</span>
+    </div>
+
+    <!-- Name -->
+    <h1>
+      Stanley Goldberg
+      <span>Marketing</span>
+    </h1>
+
+    <!-- Divider -->
+    <div class="rule"></div>
+
+    <!-- Navigation -->
+    <nav>
+      <a href="#" onclick="showSection('articles', this)">Articles</a>
+      <span class="sep">·</span>
+      <a href="#" onclick="showSection('books', this)">Books</a>
+      <span class="sep">·</span>
+      <a href="#" onclick="showSection('work', this)">Work</a>
+      <span class="sep">·</span>
+      <a href="#" onclick="showSection('about', this)">About Me</a>
+      <span class="sep">·</span>
+      <a href="#" onclick="showSection('testimonials', this)">Testimonials</a>
+    </nav>
+
+    <!-- Articles Section -->
+    <div class="section" id="articles">
+      <h2>Articles</h2>
+      <ul>
+        <li>The Art of the Long Game in Brand Building</li>
+        <li>Why Simplicity Outperforms Complexity in Campaigns</li>
+        <li>What Great Marketing Borrows from Storytelling</li>
+        <li>The Underrated Power of Positioning</li>
+        <li>Marketing in a Distracted World</li>
+      </ul>
+    </div>
+
+    <!-- Books Section -->
+    <div class="section" id="books">
+      <h2>Books</h2>
+      <div class="book-item">
+        <div class="book-num">01</div>
+        <div class="book-info">
+          <strong>Influence — Robert Cialdini</strong>
+          <em>The seminal guide to persuasion and human behavior.</em>
+        </div>
+      </div>
+      <div class="book-item">
+        <div class="book-num">02</div>
+        <div class="book-info">
+          <strong>Positioning — Al Ries & Jack Trout</strong>
+          <em>How to be heard in an overcrowded marketplace.</em>
+        </div>
+      </div>
+      <div class="book-item">
+        <div class="book-num">03</div>
+        <div class="book-info">
+          <strong>Building a StoryBrand — Donald Miller</strong>
+          <em>Clarify your message so customers will listen.</em>
+        </div>
+      </div>
+      <div class="book-item">
+        <div class="book-num">04</div>
+        <div class="book-info">
+          <strong>This Is Marketing — Seth Godin</strong>
+          <em>Marketing as service to those you seek to change.</em>
+        </div>
+      </div>
+    </div>
+
+    <!-- Work Section -->
+    <div class="section" id="work">
+      <h2>Work</h2>
+      <p>Decades of experience helping brands find their voice, sharpen their message, and reach the audiences that matter most.</p>
+      <ul>
+        <li>Brand Strategy & Positioning</li>
+        <li>Campaign Development</li>
+        <li>Content & Editorial Direction</li>
+        <li>Marketing Consulting</li>
+        <li>Speaking & Advisory</li>
+      </ul>
+    </div>
+
+    <!-- About Me Section -->
+    <div class="section" id="about">
+      <h2>About Me</h2>
+      <p>Stanley Goldberg is a marketing strategist with decades of experience helping brands clarify their voice and connect with the audiences that matter most.</p>
+      <p>His work spans brand strategy, campaign development, and editorial direction — with a philosophy rooted in simplicity, precision, and long-term thinking.</p>
+      <p>Based in [Your City], Stanley works with companies of all sizes, from emerging startups to established names looking to rediscover their edge.</p>
+    </div>
+
+    <!-- Testimonials Section -->
+    <div class="section" id="testimonials">
+      <h2>Testimonials</h2>
+      <div class="testimonial">
+        <blockquote>"Stanley has a rare ability to distill complex ideas into messaging that truly resonates. A trusted partner in every sense."</blockquote>
+        <cite>— Client, Fortune 500 Brand</cite>
+      </div>
+      <div class="testimonial">
+        <blockquote>"Working with Stanley transformed how we think about our audience. The results spoke for themselves."</blockquote>
+        <cite>— Founder, Consumer Startup</cite>
+      </div>
+      <div class="testimonial">
+        <blockquote>"Insightful, precise, and genuinely invested in your success. Stanley is the real deal."</blockquote>
+        <cite>— VP of Marketing, Media Company</cite>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Stanley Goldberg Marketing</p>
+    <p style="margin-top: 8px;"><a href="mailto:stanley@stanleygoldberg.com" style="color: var(--gold); text-decoration: none; letter-spacing: 0.15em; font-size: 0.65rem; text-transform: uppercase;">Email me: stanley@stanleygoldberg.com</a></p>
+  </footer>
+
+  <script>
+    function showSection(id, el) {
+      event.preventDefault();
+
+      // Hide all sections
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+
+      // Remove active state from nav links
+      document.querySelectorAll('nav a').forEach(a => a.style.color = '');
+
+      const section = document.getElementById(id);
+
+      if (section.classList.contains('active') === false) {
+        section.classList.add('active');
+        // Force re-animation
+        section.style.animation = 'none';
+        section.offsetHeight;
+        section.style.animation = '';
+        el.style.color = 'var(--gold)';
+      }
+    }
+  </script>
+
+</body>
+</html>
